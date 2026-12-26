@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Compuertas Lógicas & Tabla de Verdad</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>SIMULADOR DE COMPUERTAS LÓGICAS &amp; TABLA DE VERDAD</h1>
+    <span class="subtitle">Proyecto Integrador — Segundo Semestre Software</span>
+  </header>
+
+  <main class="layout">
+    <!-- Panel Izquierdo: Control y Entrada -->
+    <section class="panel" id="panel-control">
+      <h2>Control y Entrada</h2>
+      <label for="expr-input">Expresión Lógica</label>
+      <input id="expr-input" type="text" value="(A AND B) OR NOT C" />
+
+      <div class="helper-grid" id="fast-input">
+        <button data-token="AND">AND</button>
+        <button data-token="OR">OR</button>
+        <button data-token="NOT">NOT</button>
+        <button data-token="XOR">XOR</button>
+        <button data-token="NAND">NAND</button>
+        <button data-token="NOR">NOR</button>
+        <button data-token="(">(</button>
+        <button data-token=")">)</button>
+      </div>
+
+      <button id="btn-generate" class="btn-primary">Generar Circuito y Tabla</button>
+
+      <div class="anim-controls">
+        <h3>Control de Simulación</h3>
+        <div class="btn-row">
+          <button id="btn-play">▶ Reproducir</button>
+          <button id="btn-pause">⏸ Pausa</button>
+          <button id="btn-next">⏭ Siguiente</button>
+        </div>
+        <label for="speed-range">Velocidad: <span id="speed-val">1.0 s</span></label>
+        <input id="speed-range" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+      </div>
+
+      <p id="status-box" class="status-box">Listo para simular.</p>
+    </section>
+
+    <!-- Panel Central: Diagrama SVG -->
+    <section class="panel" id="panel-circuit">
+      <h2>Circuito Lógico Generado (SVG)</h2>
+      <div class="canvas-wrap">
+        <svg id="circuit-svg" viewBox="0 0 600 360" width="100%" height="100%"></svg>
+      </div>
+    </section>
+
+    <!-- Panel Derecho: Tabla de Verdad -->
+    <section class="panel" id="panel-table">
+      <h2>Tabla de Verdad Animada</h2>
+      <div class="table-wrap">
+        <table id="truth-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="row-summary" class="status-box">Fila activa: —</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
