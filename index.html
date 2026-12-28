@@ -3,70 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador de Compuertas Lógicas & Tabla de Verdad</title>
+  <title>Simulador de Compuertas Lógicas &amp; Tabla de Verdad</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
-    <h1>SIMULADOR DE COMPUERTAS LÓGICAS &amp; TABLA DE VERDAD</h1>
-    <span class="subtitle">Proyecto Integrador — Segundo Semestre Software</span>
+    <div>
+      <h1>Simulador de compuertas lógicas</h1>
+      <span class="subtitle">Proyecto Integrador — Segundo Semestre Software</span>
+    </div>
+    <div class="output-display"><span>Salida F</span><strong id="output-value">—</strong></div>
   </header>
-
   <main class="layout">
-    <!-- Panel Izquierdo: Control y Entrada -->
     <section class="panel" id="panel-control">
-      <h2>Control y Entrada</h2>
-      <label for="expr-input">Expresión Lógica</label>
-      <input id="expr-input" type="text" value="(A AND B) OR NOT C" />
-
+      <h2>Control y entrada</h2>
+      <label for="expr-input">Expresión lógica</label>
+      <input id="expr-input" type="text" value="(A AND B) OR NOT C" autocomplete="off" spellcheck="false" maxlength="400" aria-describedby="expr-help" />
       <div class="helper-grid" id="fast-input">
-        <button data-token="AND">AND</button>
-        <button data-token="OR">OR</button>
-        <button data-token="NOT">NOT</button>
-        <button data-token="XOR">XOR</button>
-        <button data-token="NAND">NAND</button>
-        <button data-token="NOR">NOR</button>
-        <button data-token="(">(</button>
-        <button data-token=")">)</button>
+        <button data-token="AND">AND</button><button data-token="OR">OR</button><button data-token="NOT">NOT</button>
+        <button data-token="XOR">XOR</button><button data-token="NAND">NAND</button><button data-token="NOR">NOR</button>
+        <button data-token="XNOR">XNOR</button><button data-token="'">A′</button><button data-token="(">(</button><button data-token=")">)</button>
       </div>
-
-      <button id="btn-generate" class="btn-primary">Generar Circuito y Tabla</button>
-
+      <p id="expr-help" class="help">Usa variables A–Z (hasta 5), 0 y 1. También puedes escribir AB + C′, A·B o A XOR B.</p>
+      <button id="btn-generate" class="btn-primary">Generar circuito y tabla</button>
+      <p id="status-box" class="status-box" role="status" data-kind="idle">Listo para simular.</p>
       <div class="anim-controls">
-        <h3>Control de Simulación</h3>
+        <h3>Simulación</h3>
         <div class="btn-row">
-          <button id="btn-play">▶ Reproducir</button>
-          <button id="btn-pause">⏸ Pausa</button>
-          <button id="btn-next">⏭ Siguiente</button>
+          <button id="btn-play">▶ Reproducir</button><button id="btn-pause">⏸ Pausa</button>
+          <button id="btn-prev">← Anterior</button><button id="btn-next">Siguiente →</button>
+          <button id="btn-reset">Reiniciar</button>
         </div>
-        <label for="speed-range">Velocidad: <span id="speed-val">1.0 s</span></label>
+        <label for="speed-range">Intervalo: <span id="speed-val">1.0 s</span></label>
         <input id="speed-range" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
       </div>
-
-      <p id="status-box" class="status-box">Listo para simular.</p>
+      <details>
+        <summary>Prioridad de operadores</summary>
+        <p>NOT y apóstrofo → AND / NAND → XOR / XNOR → OR / NOR. Las operaciones binarias del mismo nivel se evalúan de izquierda a derecha. Usa paréntesis para indicar otro orden.</p>
+      </details>
     </section>
-
-    <!-- Panel Central: Diagrama SVG -->
     <section class="panel" id="panel-circuit">
-      <h2>Circuito Lógico Generado (SVG)</h2>
-      <div class="canvas-wrap">
-        <svg id="circuit-svg" viewBox="0 0 600 360" width="100%" height="100%"></svg>
+      <div class="panel-heading"><h2>Circuito lógico</h2><div class="legend"><span><i class="legend-one"></i> 1</span><span><i class="legend-zero"></i> 0</span></div></div>
+      <p id="expression-label" class="expression-label"></p>
+      <div class="circuit-toolbar">
+        <button id="zoom-out" aria-label="Alejar">−</button><span id="zoom-val">100%</span>
+        <button id="zoom-in" aria-label="Acercar">+</button><button id="zoom-fit">Ajustar</button>
       </div>
+      <div class="canvas-wrap" id="canvas-wrap" tabindex="0" aria-label="Área desplazable del circuito">
+        <p id="empty-circuit" hidden>Ingresa una expresión válida para visualizar el circuito.</p>
+        <svg id="circuit-svg" role="img" aria-label="Circuito lógico generado"></svg>
+      </div>
+      <p class="help">Las entradas con la misma letra representan la misma señal. Selecciona una fila para seguir sus valores.</p>
     </section>
-
-    <!-- Panel Derecho: Tabla de Verdad -->
     <section class="panel" id="panel-table">
-      <h2>Tabla de Verdad Animada</h2>
-      <div class="table-wrap">
-        <table id="truth-table">
-          <thead></thead>
-          <tbody></tbody>
-        </table>
+      <h2>Tabla de verdad</h2>
+      <div class="table-wrap" id="table-wrap" tabindex="0" aria-label="Tabla de verdad desplazable">
+        <table id="truth-table" aria-label="Combinaciones y salida lógica"><thead></thead><tbody></tbody></table>
       </div>
       <p id="row-summary" class="status-box">Fila activa: —</p>
     </section>
   </main>
-
   <script src="app.js"></script>
 </body>
 </html>
